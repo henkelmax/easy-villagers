@@ -5,6 +5,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
@@ -21,7 +22,7 @@ public class OutputContainer extends VillagerContainerBase {
         this.blockSupplier = blockSupplier;
 
         for (int i = 0; i < 4; i++) {
-            addSlot(new LockedSlot(outputInventory, i, 52 + i * 18, 20, true, false));
+            addSlot(new LockedSlot(outputInventory, i, 52 + i * 18, 20, Slot.Section.RESULT, true, false));
         }
 
         addPlayerInventorySlots();

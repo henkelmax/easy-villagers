@@ -22,7 +22,7 @@ public class InventoryViewerScreen extends ScreenBase<InventoryViewerContainer> 
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int x, int y) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         drawCentered(guiGraphics, VILLAGER_INVENTORY, 9, FONT_COLOR);
         drawCentered(guiGraphics, VILLAGER_EQUIPMENT, 58, FONT_COLOR);
         guiGraphics.text(font, playerInventory.getDisplayName().getVisualOrderText(), 8, imageHeight - 96 + 3, FONT_COLOR, false);

@@ -7,6 +7,7 @@ import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.world.phys.Vec3;
 
 public abstract class BlockRendererBase<T extends FakeWorldTileentity, S extends BlockEntityRenderState> implements BlockEntityRenderer<T, S> {
 
@@ -31,6 +32,11 @@ public abstract class BlockRendererBase<T extends FakeWorldTileentity, S extends
                 minecraft.playerSkinRenderCache(),
                 minecraft.getPalettedTextureManager()
         );
+    }
+
+    @Override
+    public boolean shouldRender(T blockEntity, Vec3 cameraPosition) {
+        return EasyVillagersMod.CLIENT_CONFIG.renderBlockContents.get() && BlockEntityRenderer.super.shouldRender(blockEntity, cameraPosition);
     }
 
     @Override

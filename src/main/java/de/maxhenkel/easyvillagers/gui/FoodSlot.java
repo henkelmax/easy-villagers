@@ -10,7 +10,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 public class FoodSlot extends Slot {
 
     public FoodSlot(Container inventoryIn, int index, int xPosition, int yPosition) {
-        super(inventoryIn, index, xPosition, yPosition);
+        super(inventoryIn, index, xPosition, yPosition, Section.INPUT);
     }
 
     @Override

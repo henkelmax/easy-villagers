@@ -1,1 +1,1 @@
-- Reworked auto trader arrow button rendering
+- Updated to 26.4

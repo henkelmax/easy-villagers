@@ -11,7 +11,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 public class VillagerConvertSlot extends Slot {
 
     public VillagerConvertSlot(Container inventoryIn, int index, int xPosition, int yPosition) {
-        super(inventoryIn, index, xPosition, yPosition);
+        super(inventoryIn, index, xPosition, yPosition, Section.INPUT);
     }
 
     @Override

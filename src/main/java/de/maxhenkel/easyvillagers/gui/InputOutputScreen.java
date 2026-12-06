@@ -21,7 +21,7 @@ public abstract class InputOutputScreen<T extends AbstractContainerMenu> extends
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int x, int y) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         drawCentered(guiGraphics, getTopText(), 9, FONT_COLOR);
         drawCentered(guiGraphics, getBottomText(), 40, FONT_COLOR);
         guiGraphics.text(font, playerInventory.getDisplayName().getVisualOrderText(), 8, imageHeight - 96 + 3, FONT_COLOR, false);

@@ -4,7 +4,6 @@ import de.maxhenkel.easyvillagers.EasyVillagersMod;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -34,19 +33,6 @@ public class Containers {
 
     public static void init(IEventBus eventBus) {
         MENU_TYPE_REGISTER.register(eventBus);
-    }
-
-    public static void initClient(IEventBus eventBus) {
-        eventBus.addListener(Containers::onRegisterScreens);
-    }
-
-    public static void onRegisterScreens(RegisterMenuScreensEvent containers) {
-        containers.<AutoTraderContainer, AutoTraderScreen>register(AUTO_TRADER_CONTAINER.get(), AutoTraderScreen::new);
-        containers.<BreederContainer, BreederScreen>register(BREEDER_CONTAINER.get(), BreederScreen::new);
-        containers.<ConverterContainer, ConverterScreen>register(CONVERTER_CONTAINER.get(), ConverterScreen::new);
-        containers.<IncubatorContainer, IncubatorScreen>register(INCUBATOR_CONTAINER.get(), IncubatorScreen::new);
-        containers.<OutputContainer, OutputScreen>register(OUTPUT_CONTAINER.get(), OutputScreen::new);
-        containers.<InventoryViewerContainer, InventoryViewerScreen>register(INVENTORY_VIEWER_CONTAINER.get(), InventoryViewerScreen::new);
     }
 
 }

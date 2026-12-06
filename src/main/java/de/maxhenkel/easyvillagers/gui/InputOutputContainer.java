@@ -18,7 +18,7 @@ public abstract class InputOutputContainer extends VillagerContainerBase {
         }
 
         for (int i = 0; i < 4; i++) {
-            addSlot(new LockedSlot(outputInventory, i, 52 + i * 18, 51, true, false));
+            addSlot(new LockedSlot(outputInventory, i, 52 + i * 18, 51, Slot.Section.RESULT, true, false));
         }
 
         addPlayerInventorySlots();

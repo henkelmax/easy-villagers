@@ -19,10 +19,11 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
@@ -32,7 +33,7 @@ import javax.annotation.Nullable;
 public abstract class TraderBlockBase extends VillagerBlockBase {
 
     public TraderBlockBase(Properties properties) {
-        super(properties.mapColor(MapColor.METAL).strength(2.5F).sound(SoundType.METAL).noOcclusion());
+        super(properties.mapColor(MapColor.METAL).strength(2.5F).sound(BlockSoundSets.METAL).noOcclusion());
     }
 
     @Override
@@ -62,8 +63,8 @@ public abstract class TraderBlockBase extends VillagerBlockBase {
             if (villagerEntity != null) {
                 playWorkstationSound(level, pos, trader);
             }
-            SoundType type = block.defaultBlockState().getSoundType(level, pos, player);
-            level.playSound(null, pos, type.getPlaceSound(), SoundSource.BLOCKS, type.getVolume(), type.getPitch());
+            BlockSoundSet sounds = block.defaultBlockState().getSounds(level, pos, player);
+            sounds.placeSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, sounds.volume(), sounds.pitch()));
             return InteractionResult.SUCCESS;
         } else if (player.isShiftKeyDown() && trader.hasVillager()) {
             ItemStack stack = trader.removeVillager();

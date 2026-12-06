@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import de.maxhenkel.corelib.codec.ValueInputOutputUtils;
 import net.minecraft.core.Holder;
+import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -14,8 +15,9 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.Optional;
+import java.util.Set;
 
-public class CopyBlockEntityData extends LootItemConditionalFunction {
+public class CopyBlockEntityData extends LootItemConditionalFunction.ContextUser {
 
     public static final MapCodec<CopyBlockEntityData> CODEC = RecordCodecBuilder.mapCodec(instance -> commonFields(instance).apply(instance, CopyBlockEntityData::new));
 
@@ -37,8 +39,13 @@ public class CopyBlockEntityData extends LootItemConditionalFunction {
     }
 
     @Override
-    public MapCodec<? extends LootItemConditionalFunction> codec() {
+    public MapCodec<? extends LootItemConditionalFunction.ContextUser> codec() {
         return CODEC;
+    }
+
+    @Override
+    public Set<ContextKey<?>> getRequiredParams() {
+        return Set.of(LootContextParams.BLOCK_ENTITY);
     }
 
 }

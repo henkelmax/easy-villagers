@@ -53,7 +53,7 @@ public class InventoryViewerContainer extends VillagerContainerBase {
         if (armorInventory != null) {
             for (int i = 0; i < 4; i++) {
                 EquipmentSlot equipmentslot = SLOT_IDS[i];
-                addSlot(new Slot(armorInventory, 3 - i, 52 + i * 18, 69) { //51
+                addSlot(new Slot(armorInventory, 3 - i, 52 + i * 18, 69, Slot.Section.EQUIPMENT) { //51
 
                     @Override
                     public int getMaxStackSize() {

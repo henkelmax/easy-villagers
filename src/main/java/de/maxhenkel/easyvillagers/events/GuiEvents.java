@@ -79,7 +79,7 @@ public class GuiEvents {
         }
 
         ClientPacketDistributor.sendToServer(new MessageCycleTrades());
-        mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1F));
+        mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
     }
 
 }

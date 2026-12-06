@@ -19,7 +19,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.fml.loading.FMLEnvironment;
 import org.jetbrains.annotations.Nullable;
@@ -27,18 +26,7 @@ import org.jetbrains.annotations.Nullable;
 public class VillagerItem extends Item {
 
     public VillagerItem(Item.Properties properties) {
-        super(properties.stacksTo(1));
-
-        DispenserBlock.registerBehavior(this, (source, stack) -> {
-            Direction direction = source.state().getValue(DispenserBlock.FACING);
-            BlockPos blockpos = source.pos().relative(direction);
-            Level world = source.level();
-            Villager villager = VillagerData.getOrCreate(stack).createEasyVillager(world, stack);
-            villager.snapTo(blockpos.getX() + 0.5D, blockpos.getY(), blockpos.getZ() + 0.5D, direction.toYRot(), 0F);
-            world.addFreshEntity(villager);
-            stack.shrink(1);
-            return stack;
-        });
+        super(properties.stacksTo(1).dispensed(ModItems.VILLAGER_DISPENSE_BEHAVIOR));
     }
 
     @Override

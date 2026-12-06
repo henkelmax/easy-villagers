@@ -4,7 +4,7 @@ import de.maxhenkel.corelib.inventory.ScreenBase;
 import de.maxhenkel.easyvillagers.EasyVillagersMod;
 import de.maxhenkel.easyvillagers.net.MessageSelectTrade;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -35,16 +35,16 @@ public class AutoTraderScreen extends ScreenBase<AutoTraderContainer> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
         if (getMenu().isLocked()) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, leftPos + 83, topPos + 19, 176, 0, 28, 21, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, BACKGROUND, leftPos + 83, topPos + 19, 176, 0, 28, 21, 256, 256);
         }
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int x, int y) {
-        super.extractLabels(guiGraphics, x, y);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         drawCenteredText(guiGraphics, title, 6, FONT_COLOR);
         drawCenteredText(guiGraphics, Component.translatable("gui.easy_villagers.input"), 45, FONT_COLOR);
         drawCenteredText(guiGraphics, Component.translatable("gui.easy_villagers.output"), 77, FONT_COLOR);

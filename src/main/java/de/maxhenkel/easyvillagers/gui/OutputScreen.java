@@ -20,7 +20,7 @@ public class OutputScreen extends ScreenBase<OutputContainer> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int x, int y) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         drawCentered(guiGraphics, Component.translatable("gui.easy_villagers.output"), 9, FONT_COLOR);
         guiGraphics.text(font, playerInventory.getDisplayName().getVisualOrderText(), 8, imageHeight - 96 + 3, FONT_COLOR, false);
     }

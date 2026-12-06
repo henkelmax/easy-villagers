@@ -11,7 +11,7 @@ public class VillagerInventorySlot extends Slot {
     protected final InventoryViewerTileentity inventoryViewer;
 
     public VillagerInventorySlot(Container c, int index, int xPos, int yPos, InventoryViewerTileentity inventoryViewer) {
-        super(c, index, xPos, yPos);
+        super(c, index, xPos, yPos, Section.CONTAINER);
         this.inventoryViewer = inventoryViewer;
     }
 

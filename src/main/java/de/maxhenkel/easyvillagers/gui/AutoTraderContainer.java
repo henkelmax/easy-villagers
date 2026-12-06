@@ -22,16 +22,16 @@ public class AutoTraderContainer extends VillagerContainerBase {
     public AutoTraderContainer(int id, Inventory playerInventory, Container tradeSlots, AutoTraderTileentity trader, Container inputItems, Container outputItems, ContainerLevelAccess access) {
         super(Containers.AUTO_TRADER_CONTAINER.get(), id, playerInventory, null, access);
         this.trader = trader;
-        addSlot(new LockedSlot(tradeSlots, 0, 36, 21, true, true));
-        addSlot(new LockedSlot(tradeSlots, 1, 62, 21, true, true));
-        addSlot(new LockedSlot(tradeSlots, 2, 120, 22, true, true));
+        addSlot(new LockedSlot(tradeSlots, 0, 36, 21, Slot.Section.INPUT, true, true));
+        addSlot(new LockedSlot(tradeSlots, 1, 62, 21, Slot.Section.INPUT, true, true));
+        addSlot(new LockedSlot(tradeSlots, 2, 120, 22, Slot.Section.RESULT, true, true));
 
         for (int i = 0; i < 4; i++) {
-            addSlot(new Slot(inputItems, i, 53 + i * 18, 57));
+            addSlot(new Slot(inputItems, i, 53 + i * 18, 57, Slot.Section.INPUT));
         }
 
         for (int i = 0; i < 4; i++) {
-            addSlot(new LockedSlot(outputItems, i, 53 + i * 18, 88, true, false));
+            addSlot(new LockedSlot(outputItems, i, 53 + i * 18, 88, Slot.Section.RESULT, true, false));
         }
 
         addPlayerInventorySlots();

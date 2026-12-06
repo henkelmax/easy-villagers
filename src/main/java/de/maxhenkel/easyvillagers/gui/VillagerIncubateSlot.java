@@ -9,7 +9,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 public class VillagerIncubateSlot extends Slot {
 
     public VillagerIncubateSlot(Container inventoryIn, int index, int xPosition, int yPosition) {
-        super(inventoryIn, index, xPosition, yPosition);
+        super(inventoryIn, index, xPosition, yPosition, Section.INPUT);
     }
 
     @Override
