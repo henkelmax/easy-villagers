@@ -190,8 +190,12 @@ public class BreederTileentity extends FakeWorldTileentity implements IServerTic
     private void removeBreedingItems() {
         int value = 0;
         for (ItemStack stack : foodInventory) {
-            for (int i = 0; i < stack.getCount(); i++) {
-                value += Villager.FOOD_POINTS.getOrDefault(stack.getItem(), 0);
+            int foodValue = Villager.FOOD_POINTS.getOrDefault(stack.getItem(), 0);
+            if (foodValue <= 0) {
+                continue;
+            }
+            while (!stack.isEmpty()) {
+                value += foodValue;
                 stack.shrink(1);
                 if (value >= 24) {
                     return;
