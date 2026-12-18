@@ -9,6 +9,7 @@ import de.maxhenkel.easyvillagers.items.BlockItemDataCache;
 import de.maxhenkel.easyvillagers.items.VillagerItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -92,7 +93,12 @@ public class InventoryViewerBlock extends VillagerBlockBase {
                     public AbstractContainerMenu createMenu(int id, Inventory playerInventory, Player player) {
                         return new InventoryViewerContainer(id, playerInventory, inventoryViewer, ContainerLevelAccess.create(worldIn, pos));
                     }
-                }, packetBuffer -> packetBuffer.writeBlockPos(inventoryViewer.getBlockPos()));
+
+                    @Override
+                    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+                        buffer.writeBlockPos(inventoryViewer.getBlockPos());
+                    }
+                });
             }
             return InteractionResult.SUCCESS;
         }

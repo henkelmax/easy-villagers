@@ -6,7 +6,6 @@ import de.maxhenkel.easyvillagers.blocks.ModBlocks;
 import de.maxhenkel.easyvillagers.datacomponents.VillagerData;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.dispenser.DispenseBehavior;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -32,10 +31,10 @@ public class ModItems {
     public static final DeferredHolder<Item, BlockItem> INCUBATOR = ITEM_REGISTER.registerSimpleBlockItem(ModBlocks.INCUBATOR);
     public static final DeferredHolder<Item, BlockItem> INVENTORY_VIEWER = ITEM_REGISTER.registerSimpleBlockItem(ModBlocks.INVENTORY_VIEWER);
 
-    private static final DeferredRegister<DataComponentType<?>> DATA_COMPONENT_TYPE_REGISTER = DeferredRegister.create(BuiltInRegistries.DATA_COMPONENT_TYPE, EasyVillagersMod.MODID);
+    private static final DeferredRegister<DataComponentType<?>> DATA_COMPONENT_TYPE_REGISTER = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, EasyVillagersMod.MODID);
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<VillagerData>> VILLAGER_DATA_COMPONENT = DATA_COMPONENT_TYPE_REGISTER.register("villager", () -> DataComponentType.<VillagerData>builder().cacheEncoding().persistent(VillagerData.CODEC).networkSynchronized(VillagerData.STREAM_CODEC).build());
 
-    private static final DeferredRegister<MapCodec<? extends DispenseBehavior>> DISPENSE_BEHAVIOR_TYPE_REGISTER = DeferredRegister.create(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE, EasyVillagersMod.MODID);
+    private static final DeferredRegister<MapCodec<? extends DispenseBehavior>> DISPENSE_BEHAVIOR_TYPE_REGISTER = DeferredRegister.create(Registries.DISPENSE_BEHAVIOR_TYPE, EasyVillagersMod.MODID);
     public static final DeferredHolder<MapCodec<? extends DispenseBehavior>, MapCodec<VillagerDispenseBehavior>> VILLAGER_DISPENSE_BEHAVIOR_TYPE = DISPENSE_BEHAVIOR_TYPE_REGISTER.register("villager", () -> VillagerDispenseBehavior.MAP_CODEC);
     public static final ResourceKey<List<DispenseBehavior>> VILLAGER_DISPENSE_BEHAVIOR = ResourceKey.create(Registries.DISPENSE_BEHAVIOR, Identifier.fromNamespaceAndPath(EasyVillagersMod.MODID, "villager"));
 
